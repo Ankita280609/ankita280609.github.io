@@ -180,23 +180,20 @@ section { padding-block: 110px; }
 
 /* ---------- record list ---------- */
 .list { border-top: 1.5px solid var(--ink); }
-.row { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) 110px 44px; gap: 24px; align-items: center; padding: 24px 12px; border-bottom: 1px solid var(--line); transition: background .3s, color .3s, padding .3s var(--ease); }
+.row { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) 130px; gap: 24px; align-items: center; padding: 24px 12px; border-bottom: 1px solid var(--line); transition: background .3s, color .3s, padding .3s var(--ease); }
 .row .org { font-family: var(--f-display); text-transform: uppercase; font-size: 1.55rem; line-height: 1.05; }
 .row .what { color: #4E4C5A; font-size: 15px; }
 .row .when { font-size: 13px; font-weight: 700; text-align: right; color: var(--muted); }
-.row .arr { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; transition: transform .4s var(--ease); }
 .row .chip { display: none; }
 @media (hover: hover) {
   .row:hover { background: var(--ink); color: #fff; padding-left: 24px; padding-right: 24px; }
   .row:hover .what, .row:hover .when { color: #C9C6D6; }
-  .row:hover .arr { transform: rotate(45deg); }
 }
 @media (max-width: 760px) {
   .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 20px 0; }
   .row .what { grid-column: 1 / -1; grid-row: 2; }
   .row .when { grid-column: 2; grid-row: 1; }
-  .row .arr { display: none; }
-  .row .chip { display: inline-block; grid-column: 1 / -1; width: fit-content; background: var(--violet); color: #fff; font-family: var(--f-display); font-size: 1.1rem; padding: 2px 10px; border-radius: 4px; }
+    .row .chip { display: inline-block; grid-column: 1 / -1; width: fit-content; background: var(--violet); color: #fff; font-family: var(--f-display); font-size: 1.1rem; padding: 2px 10px; border-radius: 4px; }
 }
 
 /* ---------- talk ---------- */
@@ -366,16 +363,16 @@ footer { background: var(--ink); color: #fff; padding-block: 80px calc(30px + en
   <div class="wrap">
     <div class="sec-head">
       <h2 class="display">Where I've <span class="dim">worked &amp; won</span></h2>
-      <p>Roles, results and recognition, most recent first.</p>
+      <p>Roles, results and recognition.</p>
     </div>
     <div class="list" id="list">
-      <div class="row" data-n="8" data-l="strategies ranked for managers"><span class="org">IIM Mumbai</span><span class="what">Research Intern, Supply Chain Management. Paper under review.</span><span class="when">Jun – Jul 2026</span><span class="chip">8 strategies ranked</span><span class="arr" aria-hidden="true">↗</span></div>
-      <div class="row" data-n="E-Cell" data-l="Campus Ambassador, IIT Bombay"><span class="org">E-Cell, IIT Bombay</span><span class="what">Campus Ambassador: outreach, registrations and startup sessions.</span><span class="when">Now</span><span class="chip">Campus Ambassador</span><span class="arr" aria-hidden="true">↗</span></div>
-      <div class="row" data-n="#121" data-l="world rank, two years running"><span class="org">WorldQuant</span><span class="what">IQC World Rank 121 and Stage 2 in 2025 and 2026. Research Consultant since Jun 2026.</span><span class="when">2025 – now</span><span class="chip">#121 world rank</span><span class="arr" aria-hidden="true">↗</span></div>
-      <div class="row" data-n="+15%" data-l="accuracy and reasoning"><span class="org">Scale AI</span><span class="what">LLM Response Refinement Trainer: reviewed 300+ complex problems.</span><span class="when">Sep 2025 – now</span><span class="chip">+15% accuracy</span><span class="arr" aria-hidden="true">↗</span></div>
-      <div class="row" data-n="Gold" data-l="top 20% globally"><span class="org">BRAIN Challenge</span><span class="what">Gold level with 40 quantitative signals.</span><span class="when">Apr 2025</span><span class="chip">Gold · top 20%</span><span class="arr" aria-hidden="true">↗</span></div>
-      <div class="row" data-n="500" data-l="top 500, MITIT 2024"><span class="org">MITIT</span><span class="what">Top 500 in MIT's informatics tournament.</span><span class="when">2024</span><span class="chip">Top 500</span><span class="arr" aria-hidden="true">↗</span></div>
-      <div class="row" data-n="AI" data-l="B.Tech, 2024 – 2028"><span class="org">Newton School of Technology</span><span class="what">B.Tech in Artificial Intelligence, Rishihood University. CGPA 7.6 / 10.</span><span class="when">2024 – 2028</span><span class="chip">B.Tech AI</span><span class="arr" aria-hidden="true">↗</span></div>
+      <div class="row"><span class="org">IIM Mumbai</span><span class="what">Research Intern, Supply Chain Management. Paper under review.</span><span class="when">Jun – Jul 2026</span><span class="chip">8 strategies ranked</span></div>
+      <div class="row"><span class="org">E-Cell, IIT Bombay</span><span class="what">Campus Ambassador: outreach, registrations and startup sessions.</span><span class="when">Now</span><span class="chip">Campus Ambassador</span></div>
+      <div class="row"><span class="org">WorldQuant</span><span class="what">IQC World Rank 121 and Stage 2 in 2025 and 2026. Research Consultant since Jun 2026.</span><span class="when">2025 – now</span><span class="chip">#121 world rank</span></div>
+      <div class="row"><span class="org">Scale AI</span><span class="what">LLM Response Refinement Trainer: reviewed 300+ complex problems.</span><span class="when">Sep 2025 – now</span><span class="chip">+15% accuracy</span></div>
+      <div class="row"><span class="org">BRAIN Challenge</span><span class="what">Gold level with 40 quantitative signals.</span><span class="when">Apr 2025</span><span class="chip">Gold · top 20%</span></div>
+      <div class="row"><span class="org">MITIT</span><span class="what">Top 500 in MIT's informatics tournament.</span><span class="when">2024</span><span class="chip">Top 500</span></div>
+      <div class="row"><span class="org">Newton School of Technology</span><span class="what">Founded the Campus Quant Community and lead it today: 300+ members across 4 campuses, 10+ project teams, and IQC teams mentored from strategy to performance reviews.</span><span class="when">Founder · Now</span><span class="chip">Founder · 300+ members</span></div>
     </div>
   </div>
 </section>
