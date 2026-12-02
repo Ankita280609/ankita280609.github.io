@@ -437,7 +437,20 @@ footer { background: var(--ink); color: #fff; padding-block: 80px calc(30px + en
   /* Big name always fills the width exactly */
   const name = document.getElementById('bigname');
   const fit = () => { name.style.fontSize = '100px'; const w = name.firstElementChild.getBoundingClientRect().width; name.style.fontSize = (100 * name.clientWidth / w) + 'px'; };
-  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  /* Desktop: sit the portrait so its bottom edge touches the top of the name's letters */
+  const portrait = document.querySelector('.portrait');
+  const measure = document.createElement('canvas').getContext('2d');
+  const place = () => {
+    if (innerWidth <= 900) { portrait.style.top = ''; return; }
+    const fs = parseFloat(getComputedStyle(name).fontSize);
+    measure.font = fs + 'px Anton';
+    const m = measure.measureText('ANKITA THAKUR');
+    const capTop = (fs * .8 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+    const lettersTop = name.getBoundingClientRect().top + capTop;
+    portrait.style.top = (lettersTop - portrait.parentElement.getBoundingClientRect().top - portrait.offsetHeight) + 'px';
+  };
+  const layout = () => { fit(); place(); };
+  layout(); addEventListener('resize', layout); document.fonts && document.fonts.ready.then(layout);
   if (!reduce) name.firstElementChild.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.1,1)', fill: 'backwards', delay: 100 });
 
   /* Process rail fills as you read down the steps */
